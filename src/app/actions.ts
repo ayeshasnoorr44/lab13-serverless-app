@@ -49,7 +49,7 @@ export async function calculateTicketPrice(
   const { basePrice, demand, daysUntilEvent } = validatedFields.data;
 
   // Paste your DigitalOcean serverless function URL here
-  const functionUrl = 'https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/default/ticket-pricer';
+  const functionUrl = 'https://faas-blr1-8177d592.doserverless.co/api/v1/web/fn-309fbb7d-40f1-4e5d-9ed1-c4a1d3e01da4/default/dynamic-ticket-pricing';
 
   try {
     const response = await fetch(functionUrl, {
@@ -130,7 +130,7 @@ export async function calculateSum(
     const { num1, num2 } = validatedFields.data;
     
     // Paste your DigitalOcean serverless function URL here
-    const functionUrl = 'https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/default/summer';
+    const functionUrl = 'https://faas-blr1-8177d592.doserverless.co/api/v1/web/fn-5955f625-a929-42e7-a44c-93100c093668/default/sum-function';
 
     try {
         const response = await fetch(functionUrl, {
