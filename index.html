@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Serverless App</title>
+</head>
+<body>
+
+<h2>Dynamic Ticket Pricing</h2>
+
+<input type="number" id="basePrice" placeholder="Base Price"><br><br>
+<input type="number" id="demand" placeholder="Demand"><br><br>
+<input type="number" id="daysUntilEvent" placeholder="Days Until Event"><br><br>
+
+<button onclick="calculatePrice()">Calculate Price</button>
+
+<p id="priceResult"></p>
+
+<hr>
+
+<h2>Sum Function</h2>
+
+<input type="number" id="num1" placeholder="Number 1"><br><br>
+<input type="number" id="num2" placeholder="Number 2"><br><br>
+
+<button onclick="calculateSum()">Calculate Sum</button>
+
+<p id="sumResult"></p>
+
+<script>
+const ticketURL = "https://faas-blr1-8177d592.doserverless.co/api/v1/web/fn-309fbb7d-40f1-4e5d-9ed1-c4a1d3e01da4/default/dynamic-ticket-pricing";
+const sumURL = "https://faas-blr1-8177d592.doserverless.co/api/v1/web/fn-5955f625-a929-42e7-a44c-93100c093668/default/sum-function";
+
+function calculatePrice() {
+  fetch(ticketURL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      basePrice: Number(document.getElementById("basePrice").value),
+      demand: Number(document.getElementById("demand").value),
+      daysUntilEvent: Number(document.getElementById("daysUntilEvent").value),
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("priceResult").innerText =
+      "Final Price: " + data.finalPrice;
+  });
+}
+
+function calculateSum() {
+  fetch(sumURL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      num1: Number(document.getElementById("num1").value),
+      num2: Number(document.getElementById("num2").value),
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("sumResult").innerText =
+      "Sum: " + data.result;
+  });
+}
+</script>
+
+</body>
+</html>
